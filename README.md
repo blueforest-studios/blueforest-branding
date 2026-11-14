@@ -6,9 +6,9 @@ The BlueForest Studios brand as a portable design system: one stylesheet (`glow.
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.0.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.0.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 ```
 
 Always link a **version tag**, never `@main`, so deployed pages don't change under you.
@@ -18,14 +18,14 @@ Always link a **version tag**, never `@main`, so deployed pages don't change und
 - Motion built in: smooth scrolling (Lenis), staggered reveals, rising headline words, rollover diagrams.
 - Action language: ▶ plays in the on-page player · → internal page · ↗ external.
 
-Templates: [`landing.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/landing.html) (marketing sites) · [`plan.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/plan.html) (system plans) · [`console.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/console.html) (consoles and dashboards).
+Templates: [`pitch.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/pitch.html) (client proposals) · [`landing.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/landing.html) (marketing sites) · [`plan.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/plan.html) (system plans) · [`console.html`](plugins/blueforest-branding/skills/blueforest-branding/templates/console.html) (consoles and dashboards).
 
 ## The skill
 
-[`SKILL.md`](plugins/blueforest-branding/skills/blueforest-branding/SKILL.md) routes by spec and loads the matching reference: `marketing-sites.md`, `planning-sites.md`, `consoles.md`, `imagery.md`, plus `motion-graphics.md` and `icons.md`.
+[`SKILL.md`](plugins/blueforest-branding/skills/blueforest-branding/SKILL.md) routes by spec and loads the matching reference: `marketing-sites.md`, `pitch-sites.md`, `planning-sites.md`, `consoles.md`, `imagery.md`, plus `motion-graphics.md` and `icons.md`.
 
 ### Earlier versions
-- **v4 "Frame"** (`assets/frame.css` + `frame.js`, Saira, viewfinder marks) stays published at its `@v4.x` tags, so pages built on it keep working. Its templates and references are in `templates/legacy/` and `references/legacy/`. Pitch sites still use the v4 `templates/pitch.html`.
+- **v4 "Frame"** (`assets/frame.css` + `frame.js`, Saira, viewfinder marks) stays published at its `@v4.x` tags, so pages built on it keep working. Its templates and references are in `templates/legacy/` and `references/legacy/`.
 - **v3** (`assets/tokens.css` + `assets/ui.css`) stays at `@main` for pages built before v4.
 
 Don't mix versions on one page.

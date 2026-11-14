@@ -3,126 +3,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REPLACE: Client — Proposal · BlueForest Studios</title>
+<title>REPLACE: Client · Proposal · BlueForest Studios</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23141112"/><path d="M5 11V5h6M21 5h6v6M27 21v6h-6M11 27H5v-6" fill="none" stroke="%23009DDC" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="%23DB3E26"/></svg>'>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23009DDC'/%3E%3Cpath d='M5 22c4-9 18-9 22 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v4.4.2/plugins/blueforest-branding/skills/blueforest-branding/assets/frame.css">
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v4.4.2/plugins/blueforest-branding/skills/blueforest-branding/assets/frame.js"></script>
-<style>/* Page-specific CSS only — build on --bfs-* tokens, never raw hex */
-.rv-zoom{display:none!important} /* review overlay Enlarge button: off on BlueForest pages (rule 9) */
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<style>/* Page-specific CSS only. Build on --bfs-* tokens, never raw hex. */
+.rv-zoom{display:none!important} /* review overlay Enlarge button: off on BlueForest pages */
 </style>
 </head>
-<body class="bfs-light">
-<!-- PITCH / PROPOSAL SITE. Private link (noindex). Surface rhythm:
-     dark (nav + .bfs-cine header) → mid (problem) → light (approach) → mid (plan) → light (investment) → mid (proof) → light (next step) → dark footer -->
+<body>
+<!-- PITCH / PROPOSAL SITE. Private link (noindex). Read references/pitch-sites.md first.
+     Surface order: pale header → white problem → slate approach → pale plan → white investment → night proof (lit field) → pale next step → pale footer.
+     One kicker (the header's). One primary action, "Approve & book", and every button points to #next.
+     Prices appear once, in Investment. Delete sections that don't apply; keep the order of the rest. -->
 
-<header class="bfs-nav bfs-dark">
+<header class="bfs-nav" data-nav>
   <div class="bfs-wrap">
-    <img src="https://raw.githubusercontent.com/blueforest-studios/blueforest-branding/main/plugins/blueforest-branding/skills/blueforest-branding/assets/BlueForestStudios_logo_white.svg" alt="BlueForest Studios">
-    <ul><li><a href="#problem">The problem</a></li><li><a href="#approach">Approach</a></li><li><a href="#plan">Plan</a></li><li><a href="#investment">Investment</a></li><li><a class="bfs-btn bfs-btn-blue" href="#next">Next step</a></li></ul>
+    <a href="#top" aria-label="BlueForest Studios"><img src="https://raw.githubusercontent.com/blueforest-studios/blueforest-branding/main/plugins/blueforest-branding/skills/blueforest-branding/assets/BlueForestStudios_logo_blue.svg" alt="BlueForest Studios"></a>
+    <ul><li><a href="#approach">Approach</a></li><li><a href="#plan">Plan</a></li><li><a href="#investment">Investment</a></li></ul>
+    <a class="bfs-btn" href="#next">Approve &amp; book</a>
   </div>
 </header>
 
-<section class="bfs-cine bfs-vf bfs-dark" style="--focal:50% 50%">
-  <!-- Header image: a frame from THIS project (footage, style frame, render) first, then a library still (references/imagery.md). Set --focal to keep the subject in the crop. Never a placeholder. -->
-  <img src="REPLACE: concept still or a frame from their footage" alt="REPLACE">
-  <span class="bfs-osd tl"><span class="bfs-hud">For REPLACE Client</span></span>
-  <span class="bfs-osd br"><span class="bfs-hud">REPLACE VID-YYYY-NNN<span class="bfs-m-hide"> · REPLACE Month Year</span></span></span>
-  <div class="bfs-wrap">
-    <h1>REPLACE: Headline that names <span class="bfs-blue">their</span> outcome.</h1>
-    <p>REPLACE: One sentence restating what they asked for, in their words.</p>
-    <div class="bfs-btns"><a class="bfs-btn bfs-btn-blue" href="#next">Approve &amp; book <svg class="bfs-icon bfs-i-arrow"><use href="#bfs-arrow"/></svg></a></div>
-  </div>
-</section>
-
-<!-- Content starts right under the header: never a summary band (retired 2026-11-14). Timeline and price live in Investment. -->
-
-<section id="problem" class="bfs-section bfs-mid">
-  <div class="bfs-wrap bfs-split">
-    <div><h2 style="margin:0 0 1rem">REPLACE: Name their business problem.</h2><p>REPLACE: One or two sentences in their language. No video jargon yet.</p>
-      <ul class="bfs-ticks" style="font-size:var(--bfs-t-base)"><li>REPLACE: symptom 1, concrete</li><li>REPLACE: symptom 2</li><li>REPLACE: what it's costing them</li></ul></div>
-    <div>
-      <!-- Show the problem (rule 10): a screenshot of their current site in .bfs-browser, a frame of their current video, or a concept image tagged Concept. -->
-      <div class="bfs-still" style="aspect-ratio:16/10;margin-bottom:var(--bfs-space-8)"><img src="REPLACE: picture of the problem" alt="REPLACE"></div>
-      <div class="bfs-callout bfs-vf"><svg class="bfs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 8v4M12 16h.01"/></svg><div><b>REPLACE: The insight.</b><p>REPLACE: the one thing we noticed that reframes the problem.</p></div></div>
+<main id="top">
+  <!-- Header: the kicker carries the facts (who it's for, the project code, the month). The headline names THEIR outcome in their words.
+       One sentence restating what they asked for, one button. The picture is a frame from their footage or a library still that matches the concept. -->
+  <section class="bfs-section bfs-hero bfs-s-pale" data-cmt data-cmt-title="Header">
+    <div class="bfs-wrap">
+      <div class="bfs-hero-txt">
+        <p class="bfs-kicker" data-rv>For REPLACE Client · REPLACE VID-YYYY-NNN · REPLACE Month Year</p>
+        <h1 class="bfs-h1" data-words>REPLACE: Their outcome, in ten words or fewer.</h1>
+        <p class="bfs-lede" data-rv>REPLACE: One sentence restating what they asked for, in their words.</p>
+        <div class="bfs-btns" data-rv><a class="bfs-btn bfs-btn-blue" href="#next" data-mag>Approve &amp; book</a></div>
+      </div>
+      <figure class="bfs-shot" data-rv style="--focal:50% 40%"><img src="REPLACE: frame.webp" alt="REPLACE: what the frame shows"></figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="approach" class="bfs-section bfs-light">
-  <div class="bfs-wrap">
-    <div class="bfs-sh"><div><h2>REPLACE: Benefit-led concept title.</h2></div><p>REPLACE: The concept in one sentence.</p></div>
-    <!-- Treatment frames: stills, not clickable. Library stills first; caption = what happens in the frame. -->
-    <div class="bfs-reel">
-      <div class="bfs-tile big"><div class="bfs-still bfs-vf" style="--vf-inset:18px"><img src="REPLACE" alt=""><span class="bfs-ttl"><b>Frame 01 — REPLACE opening</b><small>REPLACE: what we see / hear</small></span></div></div>
-      <div class="bfs-tile"><div class="bfs-still"><img src="REPLACE" alt=""><span class="bfs-ttl"><b>Frame 02 — REPLACE</b><small>REPLACE</small></span></div></div>
-      <div class="bfs-tile"><div class="bfs-still"><img src="REPLACE" alt=""><span class="bfs-ttl"><b>Frame 03 — REPLACE</b><small>REPLACE</small></span></div></div>
+  <!-- The problem: their problem in their language, three concrete symptoms, a picture of the problem and one insight. No video jargon yet. -->
+  <section class="bfs-section bfs-s-white" id="problem" data-cmt data-cmt-title="The problem">
+    <div class="bfs-wrap bfs-split">
+      <div>
+        <h2 class="bfs-h2" data-rv>REPLACE: Name their business problem.</h2>
+        <p class="bfs-lede" data-rv>REPLACE: One or two sentences in their language.</p>
+        <ul class="bfs-ticks" data-rv><li>REPLACE: Symptom, concrete</li><li>REPLACE: Symptom</li><li>REPLACE: What it costs them</li></ul>
+      </div>
+      <div>
+        <!-- Show the problem: their current site, a frame of their current video, or a concept image (say "Concept" in the caption). -->
+        <figure class="bfs-shot" data-rv style="aspect-ratio:16/10"><img src="REPLACE: picture of the problem" alt="REPLACE"></figure>
+        <div class="bfs-callout" data-rv><h3>REPLACE: The insight.</h3><p>REPLACE: The one thing we noticed that reframes the problem.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="plan" class="bfs-section bfs-mid">
-  <div class="bfs-wrap bfs-split">
-    <div><h2 style="margin:0 0 1rem">REPLACE: Plan headline.</h2><p>REPLACE: who's on the crew, how many days, how reviews work.</p></div>
-    <div class="bfs-table-wrap"><table class="bfs-table">
-      <thead><tr><th>Phase</th><th>When</th><th>What happens</th><th>You get</th></tr></thead>
-      <tbody>
-        <tr><td><b>REPLACE</b></td><td class="bfs-when">REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
-        <tr><td><b>REPLACE</b></td><td class="bfs-when">REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
-        <tr><td><b>REPLACE</b></td><td class="bfs-when">REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section id="investment" class="bfs-section bfs-light">
-  <div class="bfs-wrap">
-    <div class="bfs-sh"><div><h2>REPLACE: One base package, two options.</h2></div><p>Fixed quote. Signed once, no surprise invoices.</p></div>
-    <div class="bfs-cols">
-      <div><div class="bfs-top"><span class="bfs-hud bfs-accent">Option A</span></div><h3>REPLACE</h3><div class="bfs-price">$REPLACE</div><ul class="bfs-ticks"><li>REPLACE</li><li>REPLACE</li><li>REPLACE</li></ul></div>
-      <div class="bfs-pick"><div class="bfs-top"><span class="bfs-hud bfs-accent">Option B</span><span class="bfs-new">Recommended</span></div><h3>REPLACE</h3><div class="bfs-price">$REPLACE</div><ul class="bfs-ticks"><li>REPLACE</li><li>REPLACE</li><li>REPLACE</li></ul></div>
-      <div><div class="bfs-top"><span class="bfs-hud bfs-accent">Option C</span></div><h3>REPLACE</h3><div class="bfs-price">$REPLACE</div><ul class="bfs-ticks"><li>REPLACE</li><li>REPLACE</li><li>REPLACE</li></ul></div>
+  <!-- The approach: the concept in one heading, then treatment frames as stills. Captions say what happens in each frame. -->
+  <section class="bfs-section bfs-s-slate" id="approach" data-cmt data-cmt-title="Approach">
+    <div class="bfs-wrap">
+      <div class="bfs-head"><h2 class="bfs-h2" data-rv>REPLACE: The concept, as a benefit.</h2><p class="bfs-lede" data-rv>REPLACE: The concept in one sentence.</p></div>
+      <div class="bfs-stills">
+        <figure data-rv><div class="bfs-shot"><img src="REPLACE: frame.webp" alt="REPLACE"></div><figcaption>Frame 01 · REPLACE: the opening</figcaption></figure>
+        <figure data-rv><div class="bfs-shot"><img src="REPLACE: frame.webp" alt="REPLACE"></div><figcaption>Frame 02 · REPLACE</figcaption></figure>
+        <figure data-rv><div class="bfs-shot"><img src="REPLACE: frame.webp" alt="REPLACE"></div><figcaption>Frame 03 · REPLACE</figcaption></figure>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="bfs-section bfs-mid">
-  <div class="bfs-wrap">
-    <div class="bfs-sh"><div><h2>REPLACE: Proof headline.</h2></div></div>
-    <button class="bfs-media bfs-subtitle bfs-vf" data-play data-src="REPLACE" data-title="REPLACE: Client — Interview" aria-label="Play the client interview">
-      <img src="REPLACE" alt=""><span class="bfs-osd tl"><span class="bfs-hud">Client interview</span></span>
-      <span class="bfs-tag"><svg class="bfs-icon"><use href="#bfs-play"/></svg> REPLACE 0:48</span>
-      <span class="bfs-pill"><i><svg class="bfs-icon"><use href="#bfs-play"/></svg></i>Play interview</span>
-      <span class="bfs-line"><span class="bfs-bq">“REPLACE: real quote from a similar client.”</span><cite class="bfs-hud">REPLACE Name · Title, Company</cite></span>
-    </button>
-    <div class="bfs-acts" style="justify-content:space-between;padding-top:.8rem"><div class="bfs-logos"><span>REPLACE</span><span>REPLACE</span><span>REPLACE</span></div><a class="bfs-act" href="REPLACE">Related case study <svg class="bfs-icon bfs-i-arrow"><use href="#bfs-arrow"/></svg></a></div>
-  </div>
-</section>
-
-<section id="next" class="bfs-section bfs-light">
-  <div class="bfs-wrap bfs-cta">
-    <div>
-      <h2>REPLACE: Date-anchored ask. "Shoot on the 9th? Let's lock it in."</h2>
-      <p class="bfs-lede" style="margin-top:1rem">REPLACE: what happens after they say yes (contract, deposit, kickoff call).</p>
-      <div class="bfs-direct"><div><span class="bfs-hud">Email</span>ammon@blueforeststudios.com</div><div><span class="bfs-hud">Phone</span>REPLACE</div></div>
+  <!-- The plan: a flow that answers the pointer (rule 7). One stop per phase, three to seven. Each line starts with when it happens.
+       The phase-by-phase detail (who's there, what they get, how reviews work) folds into the .bfs-more under it. -->
+  <section class="bfs-section bfs-s-pale" id="plan" data-cmt data-cmt-title="Plan">
+    <div class="bfs-wrap">
+      <div class="bfs-head"><h2 class="bfs-h2" data-rv>REPLACE: The plan, as a statement ("Five weeks from kickoff to launch.").</h2></div>
+      <ol class="bfs-flow" data-rv>
+        <li style="--n:0"><span class="bfs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m4 7h4m-4 5h4m-8-5h.01M8 16h.01"/></g></svg></span><h3 class="bfs-h3">REPLACE: Plan</h3><p>REPLACE: Week 1. Eight words or fewer.</p></li>
+        <li style="--n:1"><span class="bfs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 13l5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect width="14" height="12" x="2" y="6" rx="2"/></g></svg></span><h3 class="bfs-h3">REPLACE: Film</h3><p>REPLACE: Week 2. Eight words or fewer.</p></li>
+        <li style="--n:2"><span class="bfs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12L12 12m8-8L8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8L20 20"/></g></svg></span><h3 class="bfs-h3">REPLACE: Edit</h3><p>REPLACE: Weeks 3–4. Eight words or fewer.</p></li>
+        <li style="--n:3"><span class="bfs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></g></svg></span><h3 class="bfs-h3">REPLACE: Launch</h3><p>REPLACE: Week 5. Eight words or fewer.</p></li>
+      </ol>
+      <details class="bfs-more" data-rv><summary>What happens in each phase · 1 min</summary><div>
+        <div class="bfs-table-scroll"><table class="bfs-table">
+          <thead><tr><th>Phase</th><th>When</th><th>What happens</th><th>You get</th></tr></thead>
+          <tbody>
+            <tr><td><b>REPLACE</b></td><td>REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
+            <tr><td><b>REPLACE</b></td><td>REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
+            <tr><td><b>REPLACE</b></td><td>REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
+            <tr><td><b>REPLACE</b></td><td>REPLACE</td><td>REPLACE</td><td>REPLACE</td></tr>
+          </tbody>
+        </table></div>
+      </div></details>
     </div>
-    <div class="bfs-form bfs-vf">
-      <h3 style="margin:0 0 1.25rem;color:var(--bfs-bone)">REPLACE: Option B · $REPLACE</h3>
-      <a class="bfs-btn bfs-btn-blue" href="REPLACE: e-sign or booking link">Approve &amp; book <svg class="bfs-icon bfs-i-arrow"><use href="#bfs-arrow"/></svg></a>
-      <a class="bfs-act" style="color:var(--bfs-bone);margin-top:1rem" href="REPLACE: TidyCal link">Or book a 15-minute call <svg class="bfs-icon bfs-i-arrow"><use href="#bfs-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<footer class="bfs-footer bfs-dark">
-  <div class="bfs-wrap">
-    <div class="bfs-lock"><img src="https://raw.githubusercontent.com/blueforest-studios/blueforest-branding/main/plugins/blueforest-branding/skills/blueforest-branding/assets/BlueForestStudios_logo_white.svg" alt="BlueForest Studios"></div>
-    <span>Prepared for REPLACE Client · REPLACE VID-YYYY-NNN</span>
-    <span>© 2026 BlueForest Studios · Raleigh, NC</span>
-  </div>
+  <!-- Investment: three real options. The full version comes first (left), our recommendation sits in the middle and is marked,
+       with one sentence on why it fits THIS client; the lean option is a trimmed version. Add-ons start unticked.
+       Under them, one callout that takes the risk off the buyer (revision rounds, what happens if the first cut misses). -->
+  <section class="bfs-section bfs-s-white" id="investment" data-cmt data-cmt-title="Investment">
+    <div class="bfs-wrap">
+      <div class="bfs-head"><h2 class="bfs-h2" data-rv>REPLACE: Three ways to do it. One fixed price each.</h2></div>
+      <div class="bfs-tiers">
+        <div class="bfs-tier" data-rv>
+          <div class="bfs-tier-h"><h3 class="bfs-h3">REPLACE: Full</h3></div>
+          <div class="bfs-price">$REPLACE</div>
+          <p>REPLACE: Who this is for, in one sentence.</p>
+          <ul class="bfs-ticks"><li>REPLACE</li><li>REPLACE</li><li>REPLACE</li><li>REPLACE</li></ul>
+        </div>
+        <div class="bfs-tier pick" data-rv>
+          <div class="bfs-tier-h"><h3 class="bfs-h3">REPLACE: Recommended</h3><span class="bfs-badge done">Our recommendation</span></div>
+          <div class="bfs-price">$REPLACE</div>
+          <p>REPLACE: One sentence on why this fits them.</p>
+          <ul class="bfs-ticks"><li>REPLACE</li><li>REPLACE</li><li>REPLACE</li></ul>
+        </div>
+        <div class="bfs-tier" data-rv>
+          <div class="bfs-tier-h"><h3 class="bfs-h3">REPLACE: Lean</h3></div>
+          <div class="bfs-price">$REPLACE</div>
+          <p>REPLACE: Who this is for, in one sentence.</p>
+          <ul class="bfs-ticks"><li>REPLACE</li><li>REPLACE</li></ul>
+        </div>
+      </div>
+      <div class="bfs-callout" data-rv><h3>REPLACE: Two rounds of revisions are included.</h3><p>REPLACE: If the first cut isn't on track, we rework it before the second round counts.</p></div>
+    </div>
+  </section>
+
+  <!-- Proof: night with the lit field. A real quote from the most similar past client, and the interview it comes from (▶ plays here). -->
+  <section class="bfs-section bfs-field bfs-s-night" data-cmt data-cmt-title="Proof">
+    <canvas data-field aria-hidden="true"></canvas>
+    <div class="bfs-wrap bfs-split">
+      <div>
+        <blockquote class="bfs-quote" data-rv><p>“REPLACE: A real quote from a client like them.”</p><cite>REPLACE Name · Title, Company</cite></blockquote>
+        <button class="bfs-link" data-rv data-play data-src="REPLACE: interview.mp4">▶ REPLACE: Watch the interview</button>
+      </div>
+      <button class="bfs-shot bfs-media" data-rv data-play data-src="REPLACE: interview.mp4" aria-label="REPLACE: Play the client interview">
+        <img src="REPLACE: poster-frame.webp" alt="REPLACE">
+        <span class="bfs-tag">▶ REPLACE 0:48</span><span class="bfs-pill">▶ Play interview</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Next step: a date-anchored ask, what happens after yes, one button. The call link is the only other path. -->
+  <section class="bfs-section bfs-cta bfs-s-pale" id="next" data-cmt data-cmt-title="Next step">
+    <div class="bfs-wrap">
+      <h2 class="bfs-h2" data-rv>REPLACE: Date-anchored ask ("Shoot on the 9th? Let's lock it in.").</h2>
+      <p class="bfs-lede" data-rv>REPLACE: What happens after they say yes (contract, deposit, kickoff call).</p>
+      <a class="bfs-btn bfs-btn-blue" href="REPLACE: e-sign or booking link" data-rv data-mag>Approve &amp; book</a>
+      <a class="bfs-link" href="REPLACE: TidyCal link" data-rv>Or book a 15-minute call <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bfs-footer bfs-s-pale">
+  <div class="bfs-wrap"><img src="https://raw.githubusercontent.com/blueforest-studios/blueforest-branding/main/plugins/blueforest-branding/skills/blueforest-branding/assets/BlueForestStudios_logo_blue.svg" alt="BlueForest Studios"><span>Prepared for REPLACE Client · REPLACE VID-YYYY-NNN</span><span>ammon@blueforeststudios.com · 919-714-9484</span></div>
 </footer>
-<!-- ?review overlay (~/.claude/rules/frontend.md): paste ~/.claude/skills/overview-site/templates/review_overlay_system.html here, set PREFIX/TITLE. Its Enlarge button stays hidden: .rv-zoom rule in <style>. -->
+<!-- ?review overlay (~/.claude/rules/frontend.md): paste ~/.claude/skills/overview-site/templates/review_overlay_system.html here, set PREFIX/TITLE. -->
 </body>
 </html>

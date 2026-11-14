@@ -1,7 +1,7 @@
 ---
 name: blueforest-branding
 description: |
-  Apply the BlueForest Studios design system v5 "Glow" (logo, Poppins type, pill buttons, five section surfaces, the lit field, smooth scrolling and motion polish, rollover diagrams, action language, imagery) to marketing sites, system plans, consoles, and video motion graphics. Use when the user asks to 'brand it', 'apply BlueForest branding', mentions 'BlueForest style', 'BFS brand', 'our brand', or 'company branding' in the context of BlueForest projects. ALSO use proactively — without being asked — whenever building any BlueForest-facing HTML deliverable: the website, landing pages, pitch/proposal sites, system-building plans and overview pages, internal tools, dashboards, consoles. If the page represents BlueForest Studios, this skill applies by default.
+  Apply the BlueForest Studios design system v5 "Glow" (logo, Poppins type, pill buttons, five section surfaces, the lit field, smooth scrolling and motion polish, rollover diagrams, action language, imagery) to marketing sites, pitch sites, system plans, consoles, and video motion graphics. Use when the user asks to 'brand it', 'apply BlueForest branding', mentions 'BlueForest style', 'BFS brand', 'our brand', or 'company branding' in the context of BlueForest projects. ALSO use proactively — without being asked — whenever building any BlueForest-facing HTML deliverable: the website, landing pages, pitch/proposal sites, system-building plans and overview pages, internal tools, dashboards, consoles. If the page represents BlueForest Studios, this skill applies by default.
 ---
 
 # BlueForest Studios Design System v5 "Glow"
@@ -20,7 +20,7 @@ Three specs share one stylesheet. Each has its own template and rulebook.
 | System plan, project or campaign plan, overview page, creative brief, weekly review | `templates/plan.html` | `references/planning-sites.md` |
 | Console, dashboard, internal tool, app UI | `templates/console.html` | `references/consoles.md` |
 | Any page with photos | — | `references/imagery.md` (library first) |
-| Client proposal / pitch site | `templates/pitch.html` (still v4 "Frame", see Legacy) | `references/pitch-sites.md` |
+| Client proposal / pitch site | `templates/pitch.html` | `references/pitch-sites.md` |
 | Video motion graphics (logo stings, lower thirds) | — | `references/motion-graphics.md` |
 
 Copy the template, fill every `REPLACE`, and delete sections that don't apply. Don't rebuild structure from scratch.
@@ -29,12 +29,12 @@ Copy the template, fill every `REPLACE`, and delete sections that don't apply. D
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.0.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.0.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 ```
 
-- **Always pin the version tag** (`@v5.0.0`), never `@main`, so a later change can't restyle a deployed page.
+- **Always pin the version tag** (`@v5.1.0`), never `@main`, so a later change can't restyle a deployed page.
 - Lenis (smooth scrolling) goes on marketing sites and plans. **Consoles don't load it.**
 - Add `&family=JetBrains+Mono:wght@400;500;600` to the font URL for plans and consoles (codes, figures in tables).
 - For self-contained single files, inline `assets/glow.css` and `assets/glow.js`.
@@ -147,7 +147,7 @@ Layout `.bfs-wrap` `.bfs-section` `.bfs-head(.center)` `.bfs-split` `.bfs-two` `
 Type `.bfs-kicker` `.bfs-h1` `.bfs-h2` `.bfs-h3` `.bfs-lede` ·
 Top `.bfs-nav[data-nav]` `.bfs-hero` `.bfs-hero-txt` `.bfs-phead` `.bfs-meta` ·
 Media `.bfs-shot` (`--focal`) `.bfs-media` `.bfs-tag` `.bfs-pill` `.bfs-field` + `canvas[data-field]` ·
-Content `.bfs-card` `.bfs-card-b` `.bfs-band` `.bfs-flow` (`.bfs-ico`, `--n`) `.bfs-diagram` (`.bx` `.bx-on` `.ln` `text.sm`) `.bfs-more` `.bfs-checklist` (`li.on`) `.bfs-prog` `.bfs-meter` (`--v`) `.bfs-callout(.risk)` `.bfs-table` (`.num`) `.bfs-table-scroll` `.bfs-panel` `.bfs-panel-h` `.bfs-panel-b` ·
+Content `.bfs-card` `.bfs-card-b` `.bfs-band` `.bfs-flow` (`.bfs-ico`, `--n`) `.bfs-diagram` (`.bx` `.bx-on` `.ln` `text.sm`) `.bfs-more` `.bfs-tiers` `.bfs-tier(.pick)` `.bfs-price` `.bfs-ticks` `.bfs-quote` `.bfs-checklist` (`li.on`) `.bfs-prog` `.bfs-meter` (`--v`) `.bfs-callout(.risk)` `.bfs-table` (`.num`) `.bfs-table-scroll` `.bfs-panel` `.bfs-panel-h` `.bfs-panel-b` ·
 Status `.bfs-badge(.done/.live/.wait/.err)` `.bfs-code(.vid/.sys/.mkt)` `.bfs-delta(.bad)` ·
 Actions `.bfs-btn` `.bfs-btn-blue` `.bfs-btn-line` `.bfs-btn-white` `.bfs-btns` `.bfs-link` · Close `.bfs-cta` `.bfs-footer` ·
 Console `.bfs-con` `.bfs-con-top` `.bfs-con-side` `.bfs-con-main` `.bfs-con-h` `.bfs-seg` `.bfs-kpis` `.bfs-kpi` `.bfs-cols` `.bfs-chart` ·
@@ -178,5 +178,5 @@ Attributes `data-rv` `data-words` `data-nav` `data-play` `data-src` `data-count`
 
 ## Legacy
 - **v4 "Frame"** (2026-10-05 to 2026-11-14): pages linking `assets/frame.css` at a `@v4.x` tag (Saira, viewfinder marks). **Leave them on v4 when editing**; migrate one to v5 only when asked. Its templates and references are in `templates/legacy/` and `references/legacy/`.
-- **Pitch sites** still start from the v4 `templates/pitch.html` until a v5 pitch template ships. Don't mix v4 and v5 classes on one page.
+- **Pitch sites built before 2026-11-14** link `frame.css`; the v4 pitch template is `templates/legacy/pitch-v4.html`. Don't mix v4 and v5 classes on one page.
 - **v3** (before 2026-10-05): `assets/tokens.css` + `assets/ui.css` at `@main` (Poppins, cream/ice). The Blair Console still inlines these; it moves to v5 only when asked. Rules in `references/legacy/`.
