@@ -6,9 +6,9 @@ The BlueForest Studios brand as a portable design system: one stylesheet (`glow.
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 ```
 
 Always link a **version tag**, never `@main`, so deployed pages don't change under you.

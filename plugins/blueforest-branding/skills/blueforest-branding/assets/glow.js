@@ -1,9 +1,10 @@
 /* BlueForest Studios Design System v5 "Glow" — glow.js (load with defer, after Lenis if the page uses it)
-   - Smooth scroll: starts Lenis when window.Lenis exists (body[data-no-lenis] opts out; consoles never load it)
+   - Smooth scroll: starts Lenis when window.Lenis exists (body[data-no-lenis] opts out; consoles load it too since 5.2)
    - [data-rv]        rises into view, 90ms stagger          - [data-words]   headline words rise one by one
    - [data-nav]       gets .shrink once the page moves        - [data-play]    opens data-src in the on-page player
    - [data-count]     counts up to its number once            - .bfs-seg       segmented control pressed state
    - canvas[data-field]  the lit field (night sections)       - [data-mag]     primary button leans toward the pointer
+   - .bfs-con-side    console sidebar marks the section in view (aria-current)
    - BFS.audit()      checks the page against the SKILL.md rules (also runs on load; warnings go to the console) */
 (() => {
   const d = document, root = d.documentElement;
@@ -11,15 +12,28 @@
   root.classList.add('js');
 
   // Smooth scrolling, same settings as blueforeststudios.com
+  // Consoles too (5.2): the sidebar keeps its own native scroll, anchors clear the 57px top bar
   let lenis = null;
-  if (window.Lenis && !R && !d.body.hasAttribute('data-no-lenis') && !d.querySelector('.bfs-con')) {
+  const con = d.querySelector('.bfs-con');
+  if (window.Lenis && !R && !d.body.hasAttribute('data-no-lenis')) {
+    d.querySelectorAll('.bfs-con-side').forEach(s => s.setAttribute('data-lenis-prevent', ''));
     lenis = new Lenis({ lerp: +d.body.dataset.lerp || 0.1 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     d.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const t = a.getAttribute('href').length > 1 && d.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); }
+      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: con ? -72 : -80 }); }
     }));
+  }
+
+  // Console sidebar follows the scroll: the link whose section is in view gets aria-current
+  const spy = con ? [...d.querySelectorAll('.bfs-con-side a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && d.querySelector(a.getAttribute('href'))) : [];
+  if (spy.length > 1) {
+    const mark = a => spy.forEach(x => x === a ? x.setAttribute('aria-current', 'location') : x.removeAttribute('aria-current'));
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) mark(spy.find(a => a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-72px 0px -65% 0px' });
+    spy.forEach(a => so.observe(d.querySelector(a.getAttribute('href'))));
   }
 
   // Reveal on scroll, staggered 90ms within each batch that enters together

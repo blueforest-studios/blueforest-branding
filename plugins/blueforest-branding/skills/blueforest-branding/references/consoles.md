@@ -1,6 +1,13 @@
 # Consoles (v5 "Glow")
 
-Dashboards, internal tools and app screens. The model is the **Blair Console**: a white top bar, a pale sidebar, and white cards on a white page. People open a console many times a day to read numbers and act, so it is calmer than a marketing page: no smooth scrolling, no lit field, no section surfaces.
+Dashboards, internal tools, app screens and **project plans** (a project's working page). A white top bar, a pale sidebar, and **light-gray cards on a white page, each opening with a dark header that carries an icon**. The layout model is the BlueBench console mockup (bluebench-wip-1295a3.pages.dev/console-mockup): grids of tiles whose top half is a drawing, not a paragraph. People open a console many times a day to read and act, so it is calmer than a marketing page (no lit field, no section surfaces), but it scrolls as smoothly and answers the pointer the same way.
+
+## The 5.2 rules (Ammon, 2026-11-21)
+
+1. **Every card and every section has a dark header with an icon.** Panels: `.bfs-panel-h` (night with a faint dot grid). KPI tiles: the `.lab` line is the header. Groups of tiles: a `.bfs-sec-h` band. Art tiles: the `.bfs-tile-art` drawing is the header. The icon is the header's first `<svg>`: paste a Lucide icon's paths and the stylesheet sizes and colors it (sky on night; blue and tilted on hover).
+2. **Cards are light gray** (`--bfs-pale`) on the white page so they stand out. Tables inside a card get a tinted head and turn rows white on hover.
+3. **Smooth scrolling and rollovers from Glow.** Load Lenis like any v5 page. Put `data-rv` on panels, tiles and KPI tiles. Sidebar `#anchor` links highlight the section in view on their own. Cards, header icons, chips, rows, sidebar links and `.bfs-more` toggles all respond to hover.
+4. **Pictures over paragraphs here too.** Something that reads as a list of things (shoot days, people, places, deliverables) becomes **art tiles**; a sequence becomes a timeline or `.bfs-flow`; long text goes in `.bfs-more`. A panel that is only sentences is a draft.
 
 **Start from `templates/console.html`.** Self-contained consoles (like Blair) inline `glow.css` and `glow.js`. Never put real business figures in a static file.
 
@@ -17,7 +24,9 @@ Dashboards, internal tools and app screens. The model is the **Blair Console**: 
 ## Components
 
 - **KPI tiles** (`.bfs-kpis` > `.bfs-kpi`): four at most. A 13px label (`.lab`), the value (`.val`, with `data-count` so it counts up once), then a delta chip with context (`.sub` + `.bfs-delta`, `.bad` for bad news) or a goal meter (`.bfs-meter`, `--v` is the percent).
-- **Panels** (`.bfs-panel`): white, 1px line, 16px corners, soft shadow. Header (`.bfs-panel-h`) is a 14px/600 title and a small muted caption; body is `.bfs-panel-b`. Two panels side by side use `.bfs-cols`.
+- **Panels** (`.bfs-panel`): light gray, 1px line, 16px corners. Header (`.bfs-panel-h`) is dark: icon, 15px/600 white title, a muted caption, optional `.sp` + badge on the right. Body is `.bfs-panel-b`. Two panels side by side use `.bfs-cols`.
+- **Sections** (`.bfs-sec` > `.bfs-sec-h` + content): a dark rounded band with icon, `h2` and a caption, over a grid of tiles or panels. Give the section an `id` so the sidebar can follow it.
+- **Art tiles** (`.bfs-tiles` > `.bfs-tile`): `.bfs-tile-art` is a dark 2:1 box holding an inline SVG line drawing (viewBox 320×160; `.ln` white-30% strokes, `.dim` faint fills, one or two `.on` blue accents) and a white `.bfs-tag` top-left (a Lucide icon + one or two words). `.bfs-tile-b` holds `.bfs-tile-t` (h3 + badge), one sentence, a `.bfs-facts` key/value list, and `.bfs-chips`. Set `--tile-w` for wider tiles. Drawings are simple diagrams of the thing (a camera on a slider, a route between pins, a person with a mic), never stock illustrations.
 - **Tables** (`.bfs-table`): pale uppercase header row, 1px row lines, pale hover. Numbers right-aligned in mono (`.num`). Wrap wide tables in `.bfs-table-scroll`.
 - **Status** is a badge (`.bfs-badge` + `.done`, `.live`, `.wait`, `.err`), never a card border or a colored row.
 - **Project codes** are chips (`.bfs-code` + `.vid`, `.sys`, `.mkt`). The Division color always appears with its three-letter code.
@@ -28,7 +37,7 @@ Dashboards, internal tools and app screens. The model is the **Blair Console**: 
 
 - **Blue is the action and the data color. Red is errors, overdue and risk only.** Amber is waiting, green is live.
 - **Density:** 14px base text, 13px labels, 40px minimum hit area on anything clickable.
-- **Motion:** the view fade, numbers counting once, the chart drawing once, meters growing once, 0.15s hovers. Nothing else moves. `prefers-reduced-motion` turns it off.
+- **Motion:** Lenis smooth scroll, the view fade, panels and tiles rising 16px into view, numbers counting once, the chart drawing once, meters growing once. Hovers: tiles and KPI tiles lift 4px, art drawings zoom to 1.05 and their accent brightens, header icons turn blue and tilt, chips tint blue, panel shadows deepen, rows turn white, sidebar icons nudge right. Nothing loops. `prefers-reduced-motion` turns it off.
 - **No color-only meaning** and WCAG AA contrast (4.5:1) on all text.
 - A console page is not audited for word count or picture share (`BFS.audit()` returns `null`).
 - The Blair Console still inlines the v3 stylesheets; it moves to these classes only when Ammon asks.

@@ -18,7 +18,7 @@ Three specs share one stylesheet. Each has its own template and rulebook.
 |---|---|---|
 | Website page, landing page, product or practice page | `templates/landing.html` | `references/marketing-sites.md` |
 | System plan, project or campaign plan, overview page, creative brief, weekly review | `templates/plan.html` | `references/planning-sites.md` |
-| Console, dashboard, internal tool, app UI | `templates/console.html` | `references/consoles.md` |
+| Console, dashboard, internal tool, app UI, a video project's working plan (timeline, shoot days, shot list, call sheets) | `templates/console.html` | `references/consoles.md` |
 | Any page with photos | — | `references/imagery.md` (library first) |
 | Client proposal / pitch site | `templates/pitch.html` | `references/pitch-sites.md` |
 | Video motion graphics (logo stings, lower thirds) | — | `references/motion-graphics.md` |
@@ -29,13 +29,13 @@ Copy the template, fill every `REPLACE`, and delete sections that don't apply. D
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 ```
 
-- **Always pin the version tag** (`@v5.1.0`), never `@main`, so a later change can't restyle a deployed page.
-- Lenis (smooth scrolling) goes on marketing sites and plans. **Consoles don't load it.**
+- **Always pin the version tag** (`@v5.2.0`), never `@main`, so a later change can't restyle a deployed page.
+- Lenis (smooth scrolling) goes on every page: marketing sites, plans and consoles (consoles since 5.2).
 - Add `&family=JetBrains+Mono:wght@400;500;600` to the font URL for plans and consoles (codes, figures in tables).
 - For self-contained single files, inline `assets/glow.css` and `assets/glow.js`.
 - Sites with their own build (the Astro website) take the tokens, components and runtime from these two files rather than linking the CDN.
@@ -56,7 +56,7 @@ Every top-level section carries one surface class.
 
 - **Pale and white together cover at least half the page**, and they hold all copy longer than two sentences.
 - **Never two feature bands of the same color in a row.** A page uses each feature color at most twice.
-- Marketing pages open pale and close night then pale (footer). Plans use only the picture header plus white and pale. Consoles have no page surfaces.
+- Marketing pages open pale and close night then pale (footer). Plans use only the picture header plus white and pale. Consoles have no page surfaces: a white page, light-gray cards, and a dark (night) header with an icon on every card and section.
 - **No tan, beige, cream or warm-gray backgrounds** anywhere.
 - `BFS.audit()` reports each surface's share and warns on every rule above.
 
@@ -85,14 +85,15 @@ Every top-level section carries one surface class.
 
 ### 5 · Motion: every page feels finished
 All of this ships in `glow.css` and `glow.js`. Use the attributes; don't hand-roll animation.
-- **Smooth scrolling** (Lenis, `lerp` 0.1) on marketing sites and plans.
+- **Smooth scrolling** (Lenis, `lerp` 0.1) on every page, consoles included.
 - **Reveal** `[data-rv]`: rises 28px while fading in, 0.9s/1.2s, `cubic-bezier(.22,1,.36,1)`, 90ms stagger within a batch. Put it on each heading, paragraph, card and figure, not on whole sections.
 - **Headline words** `[data-words]` on the `h1`: words rise out of a mask one after another.
 - **Nav** `[data-nav]`: shrinks and gains a hairline once the page moves.
 - **Hover**: cards lift 4px and their picture zooms to 1.04; link arrows slide 4px; the primary button leans toward the pointer (`[data-mag]`, one per section at most).
 - **Numbers** `[data-count]` count up once. **Diagram lines** (`.ln`) and the process line draw once.
 - **Easing is always `var(--ease)`.** Durations: hover 0.4–0.6s, reveals about 1s, nothing loops except the hero picture's slow zoom and the video halo.
-- `prefers-reduced-motion` turns all of it off. Never animate layout on consoles beyond the 0.35s view fade.
+- **Consoles** (5.2): panels and tiles rise 16px into view, the sidebar marks the section in view, and every card, header icon, row, chip and sidebar link answers the pointer. Still no lit field and no looping motion.
+- `prefers-reduced-motion` turns all of it off.
 
 ### 6 · Type, color, buttons, logo
 - **Poppins only.** Headlines 700 (`.bfs-h1`) and 600 (`.bfs-h2`, `.bfs-h3`) with tight tracking; body 400 at 1rem/1.6 in `--bfs-grey`. JetBrains Mono only for codes and figures in tables and consoles.
@@ -150,7 +151,7 @@ Media `.bfs-shot` (`--focal`) `.bfs-media` `.bfs-tag` `.bfs-pill` `.bfs-field` +
 Content `.bfs-card` `.bfs-card-b` `.bfs-band` `.bfs-flow` (`.bfs-ico`, `--n`) `.bfs-diagram` (`.bx` `.bx-on` `.ln` `text.sm`) `.bfs-more` `.bfs-tiers` `.bfs-tier(.pick)` `.bfs-price` `.bfs-ticks` `.bfs-quote` `.bfs-checklist` (`li.on`) `.bfs-prog` `.bfs-meter` (`--v`) `.bfs-callout(.risk)` `.bfs-table` (`.num`) `.bfs-table-scroll` `.bfs-panel` `.bfs-panel-h` `.bfs-panel-b` ·
 Status `.bfs-badge(.done/.live/.wait/.err)` `.bfs-code(.vid/.sys/.mkt)` `.bfs-delta(.bad)` ·
 Actions `.bfs-btn` `.bfs-btn-blue` `.bfs-btn-line` `.bfs-btn-white` `.bfs-btns` `.bfs-link` · Close `.bfs-cta` `.bfs-footer` ·
-Console `.bfs-con` `.bfs-con-top` `.bfs-con-side` `.bfs-con-main` `.bfs-con-h` `.bfs-seg` `.bfs-kpis` `.bfs-kpi` `.bfs-cols` `.bfs-chart` ·
+Console `.bfs-con` `.bfs-con-top` `.bfs-con-side` `.bfs-con-main` `.bfs-con-h` `.bfs-seg` `.bfs-kpis` `.bfs-kpi` `.bfs-cols` `.bfs-chart` `.bfs-sec` `.bfs-sec-h` `.bfs-tiles` `.bfs-tile` `.bfs-tile-art` `.bfs-tile-b` `.bfs-facts` `.bfs-chips` `.bfs-chip` ·
 Attributes `data-rv` `data-words` `data-nav` `data-play` `data-src` `data-count` (`data-pre`, `data-suf`) `data-mag` `data-field` `data-no-lenis`
 
 ## Anti-patterns — never

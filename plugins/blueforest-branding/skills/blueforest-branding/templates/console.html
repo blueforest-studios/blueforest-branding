@@ -8,15 +8,17 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23009DDC'/%3E%3Cpath d='M5 22c4-9 18-9 22 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.1.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 <style>/* Page-specific CSS only. Build on --bfs-* tokens, never raw hex. */
 .rv-zoom{display:none!important}
 </style>
 </head>
 <body>
-<!-- CONSOLE (dashboards, internal tools). Read references/consoles.md first. Follows the Blair Console.
-     No Lenis, no lit field, no page surfaces. Motion is small and fast: the view fades up, numbers count once, charts draw once.
+<!-- CONSOLE (dashboards, internal tools). Read references/consoles.md first.
+     5.2: every card and section opens with a DARK HEADER carrying a Lucide icon (first <svg> in the header); cards are light gray on the white page.
+     Lenis smooth scroll, panels rise in (data-rv), the sidebar marks the section in view, rollovers on every interactive element. No lit field, no page surfaces.
      Self-contained consoles (like Blair) inline glow.css and glow.js instead of linking them. Never put real business figures in a static file. -->
 <div class="bfs-con">
   <header class="bfs-con-top">
@@ -45,17 +47,18 @@
     </div>
 
     <!-- KPI tiles: four at most. Label, value (data-count animates it once), then either a delta chip + context or a meter. -->
+    <!-- The label is each tile's dark header: start it with a Lucide icon. -->
     <div class="bfs-kpis" data-cmt data-cmt-title="KPI tiles">
-      <div class="bfs-kpi"><div class="lab">REPLACE: Metric</div><div class="val" data-count="0">0</div><div class="sub"><span class="bfs-delta">REPLACE +1</span>REPLACE: vs last week</div></div>
-      <div class="bfs-kpi"><div class="lab">REPLACE: Metric</div><div class="val" data-count="0" data-pre="$">$0</div><div class="sub"><span class="bfs-delta">REPLACE</span>REPLACE: context</div></div>
-      <div class="bfs-kpi"><div class="lab">REPLACE: Metric with a goal</div><div class="val" data-count="0">0</div><div class="bfs-meter"><i style="--v:0"></i></div></div>
-      <div class="bfs-kpi"><div class="lab">REPLACE: Metric</div><div class="val" data-count="0" data-pre="$">$0</div><div class="sub"><span class="bfs-delta bad">REPLACE: 2 overdue</span>REPLACE: context</div></div>
+      <div class="bfs-kpi" data-rv><div class="lab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>REPLACE: Metric</div><div class="val" data-count="0">0</div><div class="sub"><span class="bfs-delta">REPLACE +1</span>REPLACE: vs last week</div></div>
+      <div class="bfs-kpi" data-rv><div class="lab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>REPLACE: Metric</div><div class="val" data-count="0" data-pre="$">$0</div><div class="sub"><span class="bfs-delta">REPLACE</span>REPLACE: context</div></div>
+      <div class="bfs-kpi" data-rv><div class="lab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>REPLACE: Metric with a goal</div><div class="val" data-count="0">0</div><div class="bfs-meter"><i style="--v:0"></i></div></div>
+      <div class="bfs-kpi" data-rv><div class="lab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>REPLACE: Metric</div><div class="val" data-count="0" data-pre="$">$0</div><div class="sub"><span class="bfs-delta bad">REPLACE: 2 overdue</span>REPLACE: context</div></div>
     </div>
 
     <div class="bfs-cols">
       <!-- Charts are hand-written inline SVG: hairline axes, one blue line (2.5px), a dashed goal line, 11px labels. -->
-      <section class="bfs-panel" data-cmt data-cmt-title="Chart panel">
-        <div class="bfs-panel-h"><h3>REPLACE: Chart title</h3><small>REPLACE: Period · goal</small></div>
+      <section class="bfs-panel" data-rv data-cmt data-cmt-title="Chart panel">
+        <div class="bfs-panel-h"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><h3>REPLACE: Chart title</h3><small>REPLACE: Period · goal</small></div>
         <div class="bfs-panel-b">
           <svg class="bfs-chart" viewBox="0 0 600 216" role="img" aria-label="REPLACE: what the chart shows, with its range and goal">
             <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#009DDC" stop-opacity=".22"/><stop offset="1" stop-color="#009DDC" stop-opacity="0"/></linearGradient></defs>
@@ -69,8 +72,8 @@
           </svg>
         </div>
       </section>
-      <section class="bfs-panel" data-cmt data-cmt-title="Side panel">
-        <div class="bfs-panel-h"><h3>REPLACE: Panel title</h3><small>REPLACE</small></div>
+      <section class="bfs-panel" data-rv data-cmt data-cmt-title="Side panel">
+        <div class="bfs-panel-h"><svg viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg><h3>REPLACE: Panel title</h3><small>REPLACE</small></div>
         <table class="bfs-table">
           <tbody>
             <tr><td>REPLACE: Measure<div class="bfs-meter"><i style="--v:0"></i></div></td><td class="num">0 / 0</td></tr>
@@ -80,9 +83,27 @@
       </section>
     </div>
 
+    <!-- Section of art tiles (from the BlueBench console): a dark section header with an icon, then tiles.
+         Each tile: a dark line drawing (inline SVG, .ln strokes, one .on accent) with a tag, then a gray body. -->
+    <section class="bfs-sec" id="REPLACE-section" data-cmt data-cmt-title="Tile section">
+      <div class="bfs-sec-h"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h2>REPLACE: Section title</h2><small>REPLACE: one line</small></div>
+      <div class="bfs-tiles">
+        <article class="bfs-tile" data-rv>
+          <div class="bfs-tile-art"><span class="bfs-tag">REPLACE: Tag</span>
+            <svg viewBox="0 0 320 160" aria-hidden="true"><rect class="ln" x="90" y="34" width="140" height="84" rx="6"/><path class="on" d="M150 62l26 14-26 14z"/><path class="ln" d="M70 136h180"/><rect class="on" x="70" y="132" width="60" height="8" rx="2"/></svg></div>
+          <div class="bfs-tile-b">
+            <div class="bfs-tile-t"><h3>REPLACE: Tile title</h3><span class="bfs-badge done">REPLACE</span></div>
+            <p>REPLACE: One sentence.</p>
+            <dl class="bfs-facts"><dt>REPLACE</dt><dd>REPLACE</dd><dt>REPLACE</dt><dd>REPLACE</dd></dl>
+            <div class="bfs-chips"><span class="bfs-chip">REPLACE</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Tables: numbers right-aligned in mono (.num), project codes as chips (.bfs-code vid|sys|mkt), status as badges. -->
-    <section class="bfs-panel" data-cmt data-cmt-title="Table">
-      <div class="bfs-panel-h"><h3>REPLACE: Table title</h3><small>REPLACE: count</small></div>
+    <section class="bfs-panel" data-rv data-cmt data-cmt-title="Table">
+      <div class="bfs-panel-h"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><h3>REPLACE: Table title</h3><small>REPLACE: count</small></div>
       <div class="bfs-table-scroll"><table class="bfs-table">
         <thead><tr><th>Code</th><th>REPLACE: Name</th><th>Stage</th><th class="num">REPLACE</th><th class="num">Due</th></tr></thead>
         <tbody>
