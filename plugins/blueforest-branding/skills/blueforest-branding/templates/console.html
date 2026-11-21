@@ -8,16 +8,16 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23009DDC'/%3E%3Cpath d='M5 22c4-9 18-9 22 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.3.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.3.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 <style>/* Page-specific CSS only. Build on --bfs-* tokens, never raw hex. */
 .rv-zoom{display:none!important}
 </style>
 </head>
 <body>
 <!-- CONSOLE (dashboards, internal tools). Read references/consoles.md first.
-     5.2: every card and section opens with a DARK HEADER carrying a Lucide icon (first <svg> in the header); cards are light gray on the white page.
+     5.2: every card and section opens with a MEDIUM-GRAY HEADER (Blair's ice gray) carrying a Lucide icon (first <svg> in the header); cards are light gray on the white page.
      Lenis smooth scroll, panels rise in (data-rv), the sidebar marks the section in view, rollovers on every interactive element. No lit field, no page surfaces.
      Self-contained consoles (like Blair) inline glow.css and glow.js instead of linking them. Never put real business figures in a static file. -->
 <div class="bfs-con">
@@ -84,7 +84,7 @@
     </div>
 
     <!-- Section of art tiles (from the BlueBench console): a dark section header with an icon, then tiles.
-         Each tile: a dark line drawing (inline SVG, .ln strokes, one .on accent) with a tag, then a gray body. -->
+         Each tile: a real photo (<img>, crop with --focal) or a dark line drawing (inline SVG, .ln strokes, one .on accent; .light for paper things) with a tag, then a gray body. -->
     <section class="bfs-sec" id="REPLACE-section" data-cmt data-cmt-title="Tile section">
       <div class="bfs-sec-h"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h2>REPLACE: Section title</h2><small>REPLACE: one line</small></div>
       <div class="bfs-tiles">

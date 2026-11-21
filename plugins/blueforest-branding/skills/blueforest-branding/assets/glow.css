@@ -7,7 +7,7 @@
   --bfs-blue:#009DDC; --bfs-blue-deep:#0088C2; --bfs-blue-text:#0077A8; --bfs-sky:#7FD0F0;
   --bfs-ink:#231F20; --bfs-night:#10171C; --bfs-night-2:#141D23; --bfs-slate:#4F5051;
   --bfs-grey:#5B666B; --bfs-silver:#B6B8BA; --bfs-pale:#F1F4F8; --bfs-white:#FFFFFF;
-  --bfs-line:#E4E9EE; --bfs-red:#DB3E26; --bfs-amber:#C96A00; --bfs-green:#007D32;
+  --bfs-line:#E4E9EE; --bfs-ice:#D8E0E4; --bfs-red:#DB3E26; --bfs-amber:#C96A00; --bfs-green:#007D32;
   --bfs-blue-tint:color-mix(in srgb,var(--bfs-blue) 10%,white);
   --bfs-red-tint:color-mix(in srgb,var(--bfs-red) 10%,white);
   --bfs-font:"Poppins",system-ui,sans-serif; --bfs-mono:"JetBrains Mono",ui-monospace,monospace;
@@ -322,29 +322,29 @@ a:hover .bfs-link span,.bfs-link:hover span{transform:translateX(4px)}
 @media (max-width:1000px){.bfs-kpis{grid-template-columns:repeat(2,1fr)}.bfs-cols{grid-template-columns:1fr}}
 @media (max-width:760px){.bfs-con{grid-template-columns:1fr}.bfs-con-side{display:none}.bfs-con-top .fresh{display:none}}
 
-/* ── Console 5.2 (Ammon, 2026-11-21): every card and section opens with a dark header carrying an icon,
+/* ── Console 5.2/5.3 (Ammon, 2026-11-21): every card and section opens with a medium-gray header carrying an icon (Blair's ice gray, 5.3),
    cards are light gray on the white page, smooth scrolling, and things answer the pointer ── */
-.bfs-con{--card-bg:var(--bfs-pale);--card-ln:#DCE3EA;--hd-bg:var(--bfs-night);--hd-dots:radial-gradient(#ffffff14 1px,transparent 1.3px) 0 0/14px 14px}
+.bfs-con{--card-bg:var(--bfs-pale);--card-ln:#DCE3EA;--hd-bg:var(--bfs-ice);--hd-dots:radial-gradient(#10171c0d 1px,transparent 1.3px) 0 0/14px 14px;--art-dots:radial-gradient(#ffffff14 1px,transparent 1.3px) 0 0/14px 14px}
 /* Header icon: paste any Lucide icon's paths into the first <svg> of a header */
-.bfs-panel-h>svg:first-child,.bfs-sec-h>svg:first-child,.bfs-kpi .lab>svg:first-child{flex:none;width:32px;height:32px;padding:7px;border-radius:9px;background:#ffffff14;fill:none;stroke:var(--bfs-sky);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:background .4s var(--ease),stroke .4s var(--ease),transform .6s var(--ease)}
+.bfs-panel-h>svg:first-child,.bfs-sec-h>svg:first-child,.bfs-kpi .lab>svg:first-child{flex:none;width:32px;height:32px;padding:7px;border-radius:9px;background:var(--bfs-white);fill:none;stroke:var(--bfs-grey);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:background .4s var(--ease),stroke .4s var(--ease),transform .6s var(--ease)}
 /* Panels: gray card, dark header */
 .bfs-con .bfs-panel{background:var(--card-bg);border-color:var(--card-ln);transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
 .bfs-con .bfs-panel:hover{box-shadow:0 18px 36px -22px #10171c59;border-color:#CFD8E1}
-.bfs-con .bfs-panel-h{align-items:center;gap:12px;padding:12px 16px;background:var(--hd-dots),var(--hd-bg);color:#fff;border-bottom:0}
-.bfs-con .bfs-panel-h h3{color:#fff;font-size:.95rem}
-.bfs-con .bfs-panel-h small{color:#A9B6BE}
+.bfs-con .bfs-panel-h{align-items:center;gap:12px;padding:12px 16px;background:var(--hd-dots),var(--hd-bg);color:var(--bfs-ink);border-bottom:1px solid var(--card-ln)}
+.bfs-con .bfs-panel-h h3{color:var(--bfs-ink);font-size:.95rem}
+.bfs-con .bfs-panel-h small{color:var(--bfs-grey)}
 .bfs-con .bfs-panel-h .sp{flex:1}
 .bfs-con .bfs-panel:hover .bfs-panel-h>svg:first-child,.bfs-con .bfs-kpi:hover .lab>svg:first-child,.bfs-sec:hover .bfs-sec-h>svg:first-child{background:var(--bfs-blue);stroke:#fff;transform:rotate(-6deg) scale(1.06)}
 /* Section header: a dark band over a group of tiles or panels */
 .bfs-sec{margin-bottom:24px;scroll-margin-top:72px}
-.bfs-sec-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;margin-bottom:14px;border-radius:12px;background:var(--hd-dots),var(--hd-bg);color:#fff}
+.bfs-sec-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;margin-bottom:14px;border-radius:12px;background:var(--hd-dots),var(--hd-bg);color:var(--bfs-ink)}
 .bfs-sec-h h2{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
-.bfs-sec-h small{color:#A9B6BE;font-size:.8rem}
+.bfs-sec-h small{color:var(--bfs-grey);font-size:.8rem}
 .bfs-sec-h .sp{flex:1}
 /* KPI tiles: the label is the dark header */
 .bfs-con .bfs-kpi{background:var(--card-bg);border-color:var(--card-ln);padding:0 16px 16px;overflow:hidden;transition:box-shadow .5s var(--ease),transform .6s var(--ease)}
 .bfs-con .bfs-kpi:hover{transform:translateY(-4px);box-shadow:0 18px 32px -20px #10171c59}
-.bfs-con .bfs-kpi .lab{display:flex;align-items:center;gap:10px;margin:0 -16px 12px;padding:9px 16px;background:var(--hd-dots),var(--hd-bg);color:#fff;font-weight:600}
+.bfs-con .bfs-kpi .lab{display:flex;align-items:center;gap:10px;margin:0 -16px 12px;padding:9px 16px;background:var(--hd-dots),var(--hd-bg);color:var(--bfs-ink);font-weight:600;border-bottom:1px solid var(--card-ln)}
 .bfs-con .bfs-kpi .lab>svg:first-child{width:28px;height:28px;padding:6px}
 /* Tables sit on the gray card: tinted head, white on hover */
 .bfs-con .bfs-panel .bfs-table{--t-head:#E7ECF1;--t-hover:var(--bfs-white)}
@@ -356,9 +356,19 @@ a:hover .bfs-link span,.bfs-link:hover span{transform:translateX(4px)}
 .bfs-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-w,240px)),1fr));gap:16px}
 .bfs-tile{display:flex;flex-direction:column;background:var(--card-bg,var(--bfs-pale));border:1px solid var(--card-ln,var(--bfs-line));border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .bfs-tile:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px #10171c66}
-.bfs-tile-art{position:relative;aspect-ratio:var(--art-ratio,16/8);background:var(--hd-dots,none),var(--bfs-night);overflow:hidden}
+.bfs-tile-art{position:relative;aspect-ratio:var(--art-ratio,16/8);background:var(--art-dots,none),var(--bfs-night);overflow:hidden}
 .bfs-tile-art>svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--ease)}
 .bfs-tile:hover .bfs-tile-art>svg{transform:scale(1.05)}
+/* A real photo instead of a drawing: <img> fills the art box; crop with --focal */
+.bfs-tile-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focal,50% 50%);transition:transform .9s var(--ease)}
+.bfs-tile:hover .bfs-tile-art>img{transform:scale(1.05)}
+.bfs-tile-art .bfs-tag{z-index:1}
+/* Light drawing style (documents, forms, anything that is paper): white box, gray lines, blue accent */
+.bfs-tile-art.light{background:radial-gradient(#10171c0f 1px,transparent 1.3px) 0 0/14px 14px,var(--bfs-white);border-bottom:1px solid var(--card-ln,var(--bfs-line))}
+.bfs-tile-art.light .ln{stroke:#5B666B8c}
+.bfs-tile-art.light .dim{fill:var(--bfs-line)}
+.bfs-tile-art.light .bfs-tag{background:var(--bfs-pale);border:1px solid var(--bfs-line)}
+.bfs-tile:hover .bfs-tile-art.light .on{fill:var(--bfs-blue-deep);stroke:var(--bfs-blue-deep)}
 .bfs-tile-art .ln{fill:none;stroke:#ffffff4d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .bfs-tile-art .dim{fill:#ffffff1a;stroke:none}
 .bfs-tile-art .on{fill:var(--bfs-blue);stroke:var(--bfs-blue);transition:fill .5s var(--ease),stroke .5s var(--ease)}
@@ -395,7 +405,7 @@ a:hover .bfs-link span,.bfs-link:hover span{transform:translateX(4px)}
 .js .bfs-con [data-rv].in{transform:none}
 .js .bfs-con .bfs-tile[data-rv].in:hover,.js .bfs-con .bfs-kpi[data-rv].in:hover{transform:translateY(-4px)}
 .bfs-con-main [id]{scroll-margin-top:72px}
-@media (hover:none){.bfs-con .bfs-panel-h>svg:first-child,.bfs-sec-h>svg:first-child{background:#ffffff14;stroke:var(--bfs-sky);transform:none}}
+@media (hover:none){.bfs-con .bfs-panel-h>svg:first-child,.bfs-sec-h>svg:first-child{background:var(--bfs-white);stroke:var(--bfs-grey);transform:none}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;transition-delay:0s !important}

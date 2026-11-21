@@ -29,12 +29,12 @@ Copy the template, fill every `REPLACE`, and delete sections that don't apply. D
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.3.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.css">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.2.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/blueforest-studios/blueforest-branding@v5.3.0/plugins/blueforest-branding/skills/blueforest-branding/assets/glow.js"></script>
 ```
 
-- **Always pin the version tag** (`@v5.2.0`), never `@main`, so a later change can't restyle a deployed page.
+- **Always pin the version tag** (`@v5.3.0`), never `@main`, so a later change can't restyle a deployed page.
 - Lenis (smooth scrolling) goes on every page: marketing sites, plans and consoles (consoles since 5.2).
 - Add `&family=JetBrains+Mono:wght@400;500;600` to the font URL for plans and consoles (codes, figures in tables).
 - For self-contained single files, inline `assets/glow.css` and `assets/glow.js`.
@@ -56,7 +56,7 @@ Every top-level section carries one surface class.
 
 - **Pale and white together cover at least half the page**, and they hold all copy longer than two sentences.
 - **Never two feature bands of the same color in a row.** A page uses each feature color at most twice.
-- Marketing pages open pale and close night then pale (footer). Plans use only the picture header plus white and pale. Consoles have no page surfaces: a white page, light-gray cards, and a dark (night) header with an icon on every card and section.
+- Marketing pages open pale and close night then pale (footer). Plans use only the picture header plus white and pale. Consoles have no page surfaces: a white page, light-gray cards, and a medium-gray header (Blair's ice gray) with an icon on every card and section.
 - **No tan, beige, cream or warm-gray backgrounds** anywhere.
 - `BFS.audit()` reports each surface's share and warns on every rule above.
 
