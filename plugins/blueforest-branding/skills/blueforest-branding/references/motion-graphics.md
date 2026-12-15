@@ -44,6 +44,34 @@ Adapted from the classic 12 principles of animation for logos/text/shapes:
   via stroke or scaleX from left), pop (scale 0.6–0.85 → 1 on bounce spring),
   swing (rotation settle). Lines/underlines draw from the left.
 
+### Layered motion and morphs (video only)
+
+Two of Ammon's rules, added 2026-12-15. The full definitions and the Remotion
+how-to are in BlueCue's Remotion template (`remotion/template/CLAUDE-remotion.md`
+→ "Layered motion" and "Morphs"). This is how they apply to BlueForest's own
+graphics.
+
+- **Layered motion.** Primary is the one move the viewer follows. Secondary
+  is 2 to 3 objects that follow it, or the rest of the scene staggering on
+  fast; it is not meant to draw the eye and it settles before any text has
+  to be read. Tertiary is ambient motion that moves without being noticed:
+  the brand background's pattern drifting very slowly, the repeating data
+  pulses on an explainer diagram.
+- **The hold.** "Static hold" above means primary and secondary motion has
+  settled. Tertiary motion runs through the hold.
+- **Text still wins.** The readability rules below are unchanged: the text
+  itself never drifts. A background moving under it has to be slow and low
+  in contrast enough that the text reads as still.
+- **Over footage** (logo stings on video, lower thirds): primary and
+  secondary only. The footage already moves.
+- **Morphs.** A shape morph turns one icon or shape into another. A scene
+  morph carries 1 to 3 objects from one scene into the next so the scene
+  changes without a cut.
+- **Not in the lab yet.** Neither rule has an approved example in the motion
+  lab. Until one does, the numbers are BlueCue's starting defaults.
+- **Not for web pages.** The site rule stands: nothing loops except the hero
+  picture's slow zoom and the video halo.
+
 ## Text readability (hard rules)
 
 - **Reveal in reading order** — text enters exactly in the order it should be
